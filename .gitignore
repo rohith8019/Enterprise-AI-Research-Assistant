@@ -18,4 +18,8 @@ htmlcov/
 # IDE files
 .vscode/
 .idea/
-.node_modules
+
+# Node.js dependencies & frontend build
+node_modules/
+frontend/dist/
+frontend/.vite/
