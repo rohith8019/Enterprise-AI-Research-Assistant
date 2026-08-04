@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   CSS Custom Properties — Dark & Light Mode Design Tokens
+   ============================================================ */
+:root {
+  --bg-primary: #0b1120;
+  --bg-secondary: #0f172a;
+  --bg-card: rgba(15, 23, 42, 0.6);
+  --bg-card-hover: rgba(30, 41, 59, 0.6);
+  --border-color: rgba(30, 41, 59, 0.8);
+  --border-hover: rgba(51, 65, 85, 0.8);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --scrollbar-track: #0b1120;
+  --scrollbar-thumb: #1e293b;
+  --scrollbar-thumb-hover: #334155;
+  --input-bg: rgba(2, 6, 23, 0.8);
+  --input-border: #1e293b;
+}
+
+/* ── Light Mode Overrides ─────────────────────────────────── */
+html.light {
+  --bg-primary: #f1f5f9;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-hover: rgba(241, 245, 249, 0.95);
+  --border-color: rgba(203, 213, 225, 0.9);
+  --border-hover: rgba(148, 163, 184, 0.8);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --scrollbar-track: #e2e8f0;
+  --scrollbar-thumb: #94a3b8;
+  --scrollbar-thumb-hover: #64748b;
+  --input-bg: rgba(248, 250, 252, 0.9);
+  --input-border: #cbd5e1;
+}
+
+/* ============================================================
+   Base Element Styles — automatically theme-aware
+   ============================================================ */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================================
+   Reusable Component Utilities
+   ============================================================ */
+@layer components {
+  /* Glass Card — adapts to current theme via CSS vars */
+  .glass-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    @apply backdrop-blur-md rounded-2xl shadow-xl;
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:shadow-2xl hover:-translate-y-0.5;
+  }
+  .glass-card-hover:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--border-hover);
+  }
+
+  /* Gradient text — unchanged across themes */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400;
+  }
+
+  /* Gradient button — unchanged across themes */
+  .gradient-bg {
+    @apply bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500;
+  }
+
+  /* Theme-aware text colors */
+  .text-primary { color: var(--text-primary); }
+  .text-secondary { color: var(--text-secondary); }
+  .text-muted { color: var(--text-muted); }
+
+  /* Theme-aware input */
+  .theme-input {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--text-primary);
+    @apply rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-indigo-500 border transition-colors;
+  }
+
+  /* Theme-aware page background */
+  .page-bg {
+    background-color: var(--bg-primary);
+  }
+
+  /* Theme-aware sidebar/navbar background */
+  .surface-bg {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color);
+  }
+}
+
+/* ============================================================
+   Custom Scrollbar — theme-aware
+   ============================================================ */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+
+/* ============================================================
+   Light Mode — Tailwind overrides for hardcoded dark classes
+   Using attribute selector on <html class="light">
+   ============================================================ */
+
+/* Page root background */
+html.light #root,
+html.light body {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Sidebar & Navbar base surfaces */
+html.light aside,
+html.light header {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Sidebar nav links */
+html.light aside a {
+  color: #475569 !important;
+}
+html.light aside a:hover {
+  background-color: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+/* Sidebar footer banner */
+html.light aside .rounded-xl.bg-slate-800\/50 {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Glass cards in light mode */
+html.light .glass-card {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08) !important;
+}
+
+/* Text overrides */
+html.light .text-slate-100 { color: #0f172a !important; }
+html.light .text-slate-200 { color: #1e293b !important; }
+html.light .text-slate-300 { color: #334155 !important; }
+html.light .text-slate-400 { color: #64748b !important; }
+html.light .text-white { color: #0f172a !important; }
+
+/* Background overrides */
+html.light .bg-slate-950 { background-color: #f1f5f9 !important; }
+html.light .bg-slate-950\/60 { background-color: rgba(241, 245, 249, 0.9) !important; }
+html.light .bg-slate-950\/70 { background-color: rgba(241, 245, 249, 0.9) !important; }
+html.light .bg-slate-950\/80 { background-color: rgba(248, 250, 252, 0.95) !important; }
+html.light .bg-slate-900 { background-color: #ffffff !important; }
+html.light .bg-slate-900\/60 { background-color: rgba(255, 255, 255, 0.9) !important; }
+html.light .bg-slate-900\/90 { background-color: rgba(255, 255, 255, 0.97) !important; }
+html.light .bg-slate-800 { background-color: #f1f5f9 !important; }
+html.light .bg-slate-800\/40 { background-color: rgba(241, 245, 249, 0.7) !important; }
+html.light .bg-slate-800\/50 { background-color: rgba(241, 245, 249, 0.8) !important; }
+html.light .bg-slate-800\/60 { background-color: rgba(226, 232, 240, 0.7) !important; }
+html.light .bg-slate-800\/80 { background-color: rgba(226, 232, 240, 0.9) !important; }
+
+/* Border overrides */
+html.light .border-slate-800 { border-color: #e2e8f0 !important; }
+html.light .border-slate-800\/60 { border-color: rgba(226, 232, 240, 0.7) !important; }
+html.light .border-slate-800\/80 { border-color: rgba(203, 213, 225, 0.8) !important; }
+html.light .border-slate-700 { border-color: #cbd5e1 !important; }
+html.light .border-slate-700\/50 { border-color: rgba(203, 213, 225, 0.6) !important; }
+html.light .border-slate-700\/60 { border-color: rgba(203, 213, 225, 0.7) !important; }
+
+/* Dividers */
+html.light .divide-slate-800\/60 > * { border-color: rgba(226, 232, 240, 0.6) !important; }
+
+/* Footer */
+html.light footer {
+  background-color: rgba(248, 250, 252, 0.95) !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Inputs in light mode */
+html.light input,
+html.light textarea,
+html.light select {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+html.light input::placeholder,
+html.light textarea::placeholder { color: #94a3b8 !important; }
+html.light select option { background-color: #ffffff; color: #0f172a; }
+
+/* Scrollbar for light mode */
+html.light ::-webkit-scrollbar-track { background: #e2e8f0; }
+html.light ::-webkit-scrollbar-thumb { background: #94a3b8; }
+html.light ::-webkit-scrollbar-thumb:hover { background: #64748b; }
