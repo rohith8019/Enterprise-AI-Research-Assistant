@@ -4,6 +4,18 @@ pydantic>=2.0.0,<3.0.0
 pydantic-settings>=2.0.0,<3.0.0
 python-dotenv>=1.0.0,<2.0.0
 httpx>=0.24.0,<1.0.0
+
+# ─── Database ─────────────────────────────────────────────────────
+# SQLAlchemy 2.x: Modern Python ORM for PostgreSQL
+sqlalchemy>=2.0.0,<3.0.0
+# psycopg 3: PostgreSQL driver (binary = pre-compiled, no C compiler needed)
+psycopg[binary]>=3.1.0,<4.0.0
+# Alembic: Database migration tool (tracks schema changes over time)
+alembic>=1.13.0,<2.0.0
+# pgvector: PostgreSQL vector similarity search extension for SQLAlchemy
+pgvector>=0.3.0,<1.0.0
+
+# ─── Testing & Code Quality ──────────────────────────────────────
 pytest>=7.3.0,<9.0.0
 black>=23.0.0,<25.0.0
 ruff>=0.0.270,<1.0.0

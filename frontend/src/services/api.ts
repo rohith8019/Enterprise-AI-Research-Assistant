@@ -1,26 +1,15 @@
 import axios from 'axios';
 
-const getBaseUrl = (): string => {
-  const customUrl = localStorage.getItem('API_BASE_URL');
-  if (customUrl) return customUrl;
-  return 'http://localhost:8000';
-};
-
+/**
+ * Axios API client instance.
+ *
+ * All API requests to the FastAPI backend go through this client.
+ * The base URL defaults to localhost:8000 (standard FastAPI dev server).
+ */
 export const api = axios.create({
-  baseURL: getBaseUrl(),
+  baseURL: 'http://localhost:8000',
   headers: {
     'Content-Type': 'application/json',
   },
   timeout: 8000,
 });
-
-// Update base URL dynamically if settings change
-export const setApiBaseUrl = (url: string) => {
-  localStorage.setItem('API_BASE_URL', url);
-  api.defaults.baseURL = url;
-};
-
-export const resetApiBaseUrl = () => {
-  localStorage.removeItem('API_BASE_URL');
-  api.defaults.baseURL = 'http://localhost:8000';
-};

@@ -71,9 +71,6 @@ export const Upload: React.FC = () => {
   return (
     <div className="max-w-3xl mx-auto space-y-8 animate-fade-in">
       <div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold mb-2">
-          <Sparkles className="w-3.5 h-3.5" /> Roadmap Stage: Version 2 (UI Upload Form) & Version 3 Preview
-        </div>
         <h1 className="text-2xl font-extrabold text-white flex items-center gap-2.5">
           <UploadCloud className="w-7 h-7 text-indigo-400" /> Upload & Register Research Paper
         </h1>

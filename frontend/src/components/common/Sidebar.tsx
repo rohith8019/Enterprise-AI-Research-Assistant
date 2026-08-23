@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, FileText, UploadCloud, Info, Settings, Bot } from 'lucide-react';
+import { LayoutDashboard, FileText, UploadCloud, Bot } from 'lucide-react';
 
 interface SidebarProps {
   collapsed?: boolean;
@@ -11,8 +11,6 @@ export const Sidebar: React.FC<SidebarProps> = () => {
     { name: 'Dashboard', path: '/', icon: LayoutDashboard },
     { name: 'Documents', path: '/documents', icon: FileText },
     { name: 'Upload', path: '/upload', icon: UploadCloud },
-    { name: 'About', path: '/about', icon: Info },
-    { name: 'Settings', path: '/settings', icon: Settings },
   ];
 
   return (
@@ -26,7 +24,7 @@ export const Sidebar: React.FC<SidebarProps> = () => {
           <div>
             <h1 className="font-bold text-white tracking-tight text-base leading-snug">Research AI</h1>
             <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-              v1.0 Engine
+              v2.0 Engine
             </span>
           </div>
         </div>
@@ -59,7 +57,7 @@ export const Sidebar: React.FC<SidebarProps> = () => {
       {/* Footer Banner in Sidebar */}
       <div className="p-4 m-4 rounded-xl bg-slate-800/50 border border-slate-700/50 text-xs text-slate-400 space-y-1">
         <p className="font-semibold text-slate-300">Flagship AI Assistant</p>
-        <p className="leading-relaxed">Version 2 Architecture: React + FastAPI Integration</p>
+        <p className="leading-relaxed">React + FastAPI + PostgreSQL</p>
       </div>
     </aside>
   );

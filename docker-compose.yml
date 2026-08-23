@@ -1,0 +1,50 @@
+version: '3.8'
+
+# ──────────────────────────────────────────────────────────────
+# Enterprise AI Research Assistant — Development Database
+# ──────────────────────────────────────────────────────────────
+# This runs PostgreSQL with the pgvector extension pre-installed.
+# Usage: docker-compose up -d
+# ──────────────────────────────────────────────────────────────
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: enterprise_ai_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: enterprise_ai_research
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    image: enterprise_ai_backend:latest
+    container_name: enterprise_ai_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+psycopg://postgres:postgres@db:5432/enterprise_ai_research
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    image: enterprise_ai_frontend:latest
+    container_name: enterprise_ai_frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+volumes:
+  pgdata:

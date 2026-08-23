@@ -9,54 +9,75 @@ An enterprise-grade AI system for batch research paper analysis, synthesis, lite
 ```
 Enterprise-AI-Research-Assistant/
 ├── backend/
+│   ├── alembic/          # Database Migration Scripts
 │   ├── app/
 │   │   ├── core/         # Configuration & Logging
-│   │   ├── models/       # Entity Data Models
-│   │   ├── routes/       # API Endpoint Routers (Health, About, Papers)
+│   │   ├── db/           # Database Engine & Session Management
+│   │   ├── models/       # SQLAlchemy ORM Models
+│   │   ├── routes/       # API Endpoints (Health, Papers)
 │   │   ├── schemas/      # Pydantic Schemas & Validation
-│   │   ├── services/     # Business Logic & Memory Store
-│   │   ├── utils/        # Utility Functions
-│   │   └── main.py       # FastAPI Application Factory & Main Entrypoint
+│   │   ├── services/     # Business Logic
+│   │   └── main.py       # FastAPI Application Factory
 │   ├── tests/            # Automated Pytest Suite
-│   ├── .env              # Environment Configuration
+│   ├── .env.example      # Environment Configuration Template
 │   └── requirements.txt  # Python Dependencies
-├── datasets/             # Research PDF Datasets
-├── docs/                 # Documentation & System Design Architecture
-├── frontend/             # User Interface (Web App)
-├── notebooks/            # Jupyter Exploratory Notebooks
+├── frontend/             # React User Interface (Vite, TailwindCSS)
+├── docker-compose.yml    # PostgreSQL + pgvector infrastructure
 └── README.md
 ```
 
 ---
 
-## Backend Quickstart (Version 1)
+## Architecture: Version 3
 
-### 1. Set Up Virtual Environment
+This project is currently at **Version 3** of its development roadmap.
+
+**Tech Stack:**
+- **Frontend:** React 18, Vite, TailwindCSS, Axios
+- **Backend:** FastAPI, Pydantic v2, SQLAlchemy 2.0
+- **Database:** PostgreSQL 16 with `pgvector` extension
+- **Migrations:** Alembic
+
+---
+
+## Quickstart
+
+The entire application (Database, Backend, and Frontend) is fully dockerized.
+
+### Prerequisites
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
+
+### 1. Start the Application
+
+Simply run the startup script:
+
+**On Windows:**
+Double-click `start.bat` or run:
 ```bash
+.\start.bat
+```
+
+*(This will silently build and start the containers, and automatically open your web browser.)*
+
+### 2. Access the Application
+
+- **Frontend:** [http://localhost:5173](http://localhost:5173)
+- **Backend API Docs:** [http://localhost:8000/docs](http://localhost:8000/docs)
+- **Database:** `localhost:5432` (User: `postgres`, Pass: `postgres`)
+
+---
+
+## Running Tests
+
+The backend uses a separate test database to ensure your development data is safe.
+
+```bash
+# 1. Create the test database
+docker exec -it enterprise_ai_db psql -U postgres -c "CREATE DATABASE enterprise_ai_research_test;"
+
+# 2. Run the test suite
 cd backend
-python -m venv .venv
-# On Windows PowerShell:
-.\.venv\Scripts\activate
-# On macOS/Linux:
-source .venv/bin/activate
-```
-
-### 2. Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Run FastAPI Application Server
-```bash
-uvicorn app.main:app --reload
-```
-Open your browser and navigate to:
-- **Interactive OpenAPI Documentation**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-- **Alternative ReDoc Documentation**: [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
-
-### 4. Run Test Suite
-```bash
-pytest
+pytest -v
 ```
 
 ---
@@ -65,9 +86,8 @@ pytest
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` | `/` | Root Welcome Endpoint |
-| `GET` | `/health` | Application Health & Status |
-| `GET` | `/about` | Project Metadata & Version Info |
+| `GET` | `/` | Root Welcome |
+| `GET` | `/health` | Application Health & Database Status |
 | `GET` | `/papers` | Retrieve all research papers |
 | `GET` | `/papers/{id}` | Retrieve a specific paper by ID |
 | `POST` | `/papers` | Create a new research paper record |
