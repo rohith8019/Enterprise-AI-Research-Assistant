@@ -95,7 +95,7 @@ export const PaperModal: React.FC<PaperModalProps> = ({
               </div>
               <div>
                 <h2 className="text-lg font-bold text-white">Add Research Paper</h2>
-                <p className="text-xs text-slate-400">Enter metadata to register a new paper in Version 1/2 backend</p>
+                <p className="text-xs text-slate-400">Enter paper metadata to save to the database</p>
               </div>
             </div>
 

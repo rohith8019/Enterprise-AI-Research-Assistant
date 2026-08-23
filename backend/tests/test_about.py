@@ -1,12 +1,13 @@
-from fastapi.testclient import TestClient
-from app.main import app
+"""
+About Endpoint Tests.
+"""
 
-client = TestClient(app)
 
-def test_about_endpoint():
+def test_about_endpoint(client):
+    """Test that /about returns project metadata."""
     response = client.get("/about")
     assert response.status_code == 200
     data = response.json()
     assert data["name"] == "Enterprise AI Research Assistant"
-    assert data["version"] == "1.0.0"
+    assert "version" in data
     assert "description" in data

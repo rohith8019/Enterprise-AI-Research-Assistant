@@ -9,6 +9,10 @@ __pycache__/
 # Environment files
 .env
 .env.local
+.env.example
+
+# Alembic
+alembic/versions/__pycache__/
 
 # Testing & Coverage
 .pytest_cache/
